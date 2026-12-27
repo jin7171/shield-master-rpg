@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #2c221e;
+  --leather: #8c5e3c;
+  --moss: #5b7a4a;
+  --gold: #e6b84c;
+  --parchment: #f5ecd7;
+  --slate-dark: #181412;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #181412;
+  color: var(--ink);
+  font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+}
+
+.font-title {
+  font-family: 'Noto Serif KR', serif;
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* World-matched parchment surface (no backdrop-filter over canvas) */
+.parchment-panel {
+  background: linear-gradient(180deg, rgba(247, 239, 222, 0.96) 0%, rgba(233, 219, 189, 0.96) 100%);
+  border: 2px solid #2c221e;
+  box-shadow:
+    inset 0 0 0 1px rgba(230, 184, 76, 0.5),
+    inset 0 0 14px rgba(140, 94, 60, 0.16),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Dark iron-and-gold combat frame inspired by classic 2.5D JRPG HUD */
+.iron-panel {
+  background: linear-gradient(180deg, rgba(28, 24, 22, 0.94) 0%, rgba(19, 16, 15, 0.96) 100%);
+  border: 1.5px solid rgba(230, 184, 76, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.55);
+}
+
+.iron-card {
+  background: linear-gradient(90deg, rgba(31, 26, 23, 0.95) 0%, rgba(20, 17, 16, 0.92) 100%);
+  border: 1.5px solid rgba(186, 154, 102, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+}
+
+.iron-card-active {
+  background: linear-gradient(90deg, rgba(58, 43, 24, 0.97) 0%, rgba(30, 23, 18, 0.95) 100%);
+  border: 2px solid #e6b84c;
+  box-shadow: 0 0 0 1px rgba(230, 184, 76, 0.35), 0 6px 18px rgba(0, 0, 0, 0.58);
+}
+
+.minimap-frame {
+  background: rgba(24, 19, 16, 0.88);
+  border: 2px solid rgba(230, 184, 76, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.text-outline {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.85),
+    0 0 6px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes cutscene-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-5px, 2px, 0); }
+  30% { transform: translate3d(4px, -2px, 0); }
+  45% { transform: translate3d(-3px, -1px, 0); }
+  65% { transform: translate3d(2px, 1px, 0); }
+  82% { transform: translate3d(-1px, 0, 0); }
+}
+
+@keyframes cutscene-gold-bloom {
+  0% { opacity: 0.24; }
+  100% { opacity: 0; }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  82% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(-28px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.cutscene-cg-img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: opacity;
+}
+
+.animate-cutscene-shake {
+  animation: cutscene-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-cutscene-flash {
+  animation: cutscene-gold-bloom 0.65s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

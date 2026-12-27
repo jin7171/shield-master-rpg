@@ -1,0 +1,6 @@
+{
+  "name": "실드 마스터 — 그레이 쉘 연대기",
+  "description": "북부 영지 그레이 쉘을 지키는 2.5D 마을 허브와 2.5D 사이드뷰 타임라인 턴제 전투 RPG",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
